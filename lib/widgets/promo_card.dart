@@ -80,7 +80,7 @@ class PromoCard extends StatelessWidget {
           const SizedBox(width: 12),
           ClipRRect(
             borderRadius: BorderRadius.circular(16),
-            child: Image.asset(promocao.imagem, width: 116, fit: BoxFit.cover),
+            child: Image.asset(promocao.imagem, width: 108, fit: BoxFit.cover),
           ),
         ],
       ),

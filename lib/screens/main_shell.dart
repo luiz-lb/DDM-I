@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:fominha/models/produto.dart';
+import 'package:fominha/screens/busca_screen.dart';
 import 'package:fominha/screens/em_breve_screen.dart';
 import 'package:fominha/screens/home_screen.dart';
 import 'package:fominha/theme/app_theme.dart';
@@ -17,6 +18,7 @@ class MainShell extends StatefulWidget {
 
 class _MainShellState extends State<MainShell> {
   int _abaAtual = 0;
+  final _focoBusca = FocusNode();
 
   // Produto -> quantidade. Fica aqui porque mais de uma aba adiciona itens.
   final Map<Produto, int> _carrinho = {};
@@ -24,16 +26,27 @@ class _MainShellState extends State<MainShell> {
   int get _itensNoCarrinho =>
       _carrinho.values.fold(0, (soma, quantidade) => soma + quantidade);
 
+  @override
+  void dispose() {
+    _focoBusca.dispose();
+    super.dispose();
+  }
+
   void _irParaAba(int indice) => setState(() => _abaAtual = indice);
+
+  void _abrirBuscaDigitando() {
+    _irParaAba(1);
+    // Espera a aba aparecer na tela antes de focar o campo.
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _focoBusca.requestFocus(),
+    );
+  }
 
   void _avisar(String mensagem) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
-          content: Text(mensagem),
-          duration: const Duration(seconds: 2),
-        ),
+        SnackBar(content: Text(mensagem), duration: const Duration(seconds: 2)),
       );
   }
 
@@ -73,14 +86,21 @@ class _MainShellState extends State<MainShell> {
                 itensNoCarrinho: _itensNoCarrinho,
                 onAdicionar: _adicionarAoCarrinho,
                 onAbrirCarrinho: _abrirCarrinho,
-                onAbrirBusca: () => _irParaAba(1),
+                onAbrirBusca: _abrirBuscaDigitando,
+                onVerTodos: () => _irParaAba(1),
               ),
-              const EmBreveScreen(titulo: 'Buscar', icone: Icons.search),
+              BuscaScreen(
+                onAdicionar: _adicionarAoCarrinho,
+                focoBusca: _focoBusca,
+              ),
               const EmBreveScreen(
                 titulo: 'Pedidos',
                 icone: Icons.receipt_long_outlined,
               ),
-              const EmBreveScreen(titulo: 'Perfil', icone: Icons.person_outline),
+              const EmBreveScreen(
+                titulo: 'Perfil',
+                icone: Icons.person_outline,
+              ),
             ],
           ),
         ),
@@ -97,10 +117,7 @@ class _MainShellState extends State<MainShell> {
                 selectedIcon: Icon(Icons.home),
                 label: 'Início',
               ),
-              NavigationDestination(
-                icon: Icon(Icons.search),
-                label: 'Buscar',
-              ),
+              NavigationDestination(icon: Icon(Icons.search), label: 'Buscar'),
               NavigationDestination(
                 icon: Icon(Icons.receipt_long_outlined),
                 selectedIcon: Icon(Icons.receipt_long),

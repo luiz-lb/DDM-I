@@ -29,11 +29,15 @@ class ProdutoCard extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
-            child: Image.asset(
-              produto.imagem,
-              width: _tamanhoImagem,
-              height: _tamanhoImagem,
-              fit: BoxFit.cover,
+            // Fundo cinza enquanto a foto carrega.
+            child: ColoredBox(
+              color: AppColors.cinzaCampo,
+              child: Image.asset(
+                produto.imagem,
+                width: _tamanhoImagem,
+                height: _tamanhoImagem,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
           const SizedBox(width: 12),

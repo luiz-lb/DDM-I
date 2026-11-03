@@ -9,7 +9,7 @@ import 'package:fominha/widgets/categoria_item.dart';
 import 'package:fominha/widgets/home_header.dart';
 import 'package:fominha/widgets/marca_fominha.dart';
 import 'package:fominha/widgets/produto_card.dart';
-import 'package:fominha/widgets/promo_card.dart';
+import 'package:fominha/widgets/promo_carrossel.dart';
 import 'package:fominha/widgets/secao_titulo.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -19,12 +19,18 @@ class HomeScreen extends StatefulWidget {
     required this.onAdicionar,
     required this.onAbrirCarrinho,
     required this.onAbrirBusca,
+    required this.onVerTodos,
   });
 
   final int itensNoCarrinho;
   final ValueChanged<Produto> onAdicionar;
   final VoidCallback onAbrirCarrinho;
+
+  /// Toque no campo de busca: abre a aba Buscar já pronta para digitar.
   final VoidCallback onAbrirBusca;
+
+  /// "Ver todos" e "Ver promoção": abre a aba Buscar com a lista completa.
+  final VoidCallback onVerTodos;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -129,18 +135,16 @@ class _HomeScreenState extends State<HomeScreen> {
           child: ListView(
             padding: const EdgeInsets.only(top: 4, bottom: 24),
             children: [
-              _comMargem(
-                PromoCard(
-                  promocao: promocoes.first,
-                  onVerPromocao: widget.onAbrirBusca,
-                ),
+              PromoCarrossel(
+                promocoes: promocoes,
+                onVerPromocao: widget.onVerTodos,
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 20),
               _comMargem(
                 SecaoTitulo(
                   titulo: 'Categorias',
                   acao: 'Ver todos',
-                  onAcao: widget.onAbrirBusca,
+                  onAcao: widget.onVerTodos,
                 ),
               ),
               const SizedBox(height: 12),
@@ -163,7 +167,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 SecaoTitulo(
                   titulo: 'Produtos em destaque',
                   acao: 'Ver todos',
-                  onAcao: widget.onAbrirBusca,
+                  onAcao: widget.onVerTodos,
                 ),
               ),
               const SizedBox(height: 12),

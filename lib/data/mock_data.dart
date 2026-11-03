@@ -10,9 +10,21 @@ import 'package:fominha/theme/app_theme.dart';
 const nomeUsuario = 'Luiz';
 
 const enderecos = [
-  Endereco(apelido: 'Casa', rua: 'Rua das Flores, 120', icone: Icons.home_outlined),
-  Endereco(apelido: 'Trabalho', rua: 'Av. Brasil, 1500', icone: Icons.work_outline),
-  Endereco(apelido: 'Faculdade', rua: 'Rua do Saber, 45', icone: Icons.school_outlined),
+  Endereco(
+    apelido: 'Casa',
+    rua: 'Rua das Flores, 120',
+    icone: Icons.home_outlined,
+  ),
+  Endereco(
+    apelido: 'Trabalho',
+    rua: 'Av. Brasil, 1500',
+    icone: Icons.work_outline,
+  ),
+  Endereco(
+    apelido: 'Faculdade',
+    rua: 'Rua do Saber, 45',
+    icone: Icons.school_outlined,
+  ),
 ];
 
 // A primeira categoria ("Todos") não filtra nada.

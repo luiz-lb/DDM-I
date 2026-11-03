@@ -8,8 +8,22 @@ restaurantes, produtos e promoções) são fictícios e ficam em
 ## Telas
 
 - **Início** (Entrega 1): endereço de entrega, carrinho, saudação, busca,
-  card de destaque, categorias e produtos em destaque. O topo fica fixo e só o
-  conteúdo abaixo da busca rola.
+  carrossel de promoções, categorias e produtos em destaque. O topo fica fixo
+  e só o conteúdo abaixo da busca rola.
+- **Buscar** (tela de listagem e pesquisa): campo de busca, filtros (Todos,
+  Próximos, Entrega rápida, Melhor avaliação) e lista de resultados com
+  contador.
+
+## O que dá para fazer no app
+
+- Pesquisar por produto, restaurante ou categoria (sem diferenciar acentos).
+- Filtrar: Próximos (até 2 km), Entrega rápida (até 30 min), Melhor avaliação.
+- Tocar numa categoria da tela inicial para filtrar os destaques.
+- Carrossel de promoções que passa sozinho a cada 4 s (também dá para arrastar).
+- "Adicionar" coloca o produto no carrinho; o botão Carrinho mostra os itens,
+  o total e permite finalizar o pedido (simulado).
+- "Alterar" troca o endereço de entrega entre endereços fictícios.
+- Tocar no campo de busca da tela inicial abre a aba Buscar pronta para digitar.
 
 ## Como rodar
 

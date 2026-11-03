@@ -31,7 +31,9 @@ class CategoriaItem extends StatelessWidget {
                 width: 60,
                 height: 60,
                 decoration: BoxDecoration(
-                  color: selecionada ? AppColors.laranja : AppColors.laranjaClaro,
+                  color: selecionada
+                      ? AppColors.laranja
+                      : AppColors.laranjaClaro,
                   borderRadius: BorderRadius.circular(18),
                 ),
                 child: Icon(
@@ -49,7 +51,9 @@ class CategoriaItem extends StatelessWidget {
                   fontSize: 11,
                   height: 1.3,
                   fontWeight: selecionada ? FontWeight.w600 : FontWeight.w500,
-                  color: selecionada ? AppColors.texto : AppColors.textoSecundario,
+                  color: selecionada
+                      ? AppColors.texto
+                      : AppColors.textoSecundario,
                 ),
               ),
             ],
