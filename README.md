@@ -7,12 +7,22 @@ restaurantes, produtos e promoções) são fictícios e ficam em
 
 ## Telas
 
-- **Início** (Entrega 1): endereço de entrega, carrinho, saudação, busca,
-  carrossel de promoções, categorias e produtos em destaque. O topo fica fixo
-  e só o conteúdo abaixo da busca rola.
+- **Início**: endereço de entrega, carrinho, saudação, busca, carrossel de
+  promoções, categorias e produtos em destaque. O topo fica fixo e só o
+  conteúdo abaixo da busca rola.
 - **Buscar** (tela de listagem e pesquisa): campo de busca, filtros (Todos,
   Próximos, Entrega rápida, Melhor avaliação) e lista de resultados com
   contador.
+
+## Prints
+
+| Início | Início (rolada) | Buscar |
+|:---:|:---:|:---:|
+| <img src="docs/prints/inicio.png" width="240"> | <img src="docs/prints/inicio_rolada.png" width="240"> | <img src="docs/prints/busca.png" width="240"> |
+
+| Pesquisa ("doce") | Filtro "Entrega rápida" |
+|:---:|:---:|
+| <img src="docs/prints/busca_pesquisa.png" width="240"> | <img src="docs/prints/busca_filtro.png" width="240"> |
 
 ## O que dá para fazer no app
 
@@ -42,11 +52,12 @@ lib/
   theme/               # cores e estilos da marca
   models/              # Produto, Categoria, Promocao, Endereco
   data/mock_data.dart  # dados fictícios
-  screens/             # telas (Início, abas provisórias)
+  screens/             # telas (Início, Buscar e abas provisórias)
   widgets/             # componentes reaproveitados entre as telas
 assets/
   images/              # fotos dos produtos e promoções
   fonts/               # fonte Poppins
+docs/prints/           # prints das telas usados neste README
 ```
 
 ## Créditos
