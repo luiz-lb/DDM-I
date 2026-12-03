@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -14,13 +15,14 @@ abstract final class BancoDados {
 
   /// Abre o banco uma única vez e reaproveita a conexão.
   static Future<Database> get banco async => _banco ??= await openDatabase(
-    join(await getDatabasesPath(), _arquivo),
+    // Na web o banco fica no armazenamento do navegador, sem pasta.
+    kIsWeb ? _arquivo : join(await getDatabasesPath(), _arquivo),
     version: _versao,
-    onCreate: _criar,
+    onCreate: criarTabelas,
   );
 
   /// Roda só na primeira abertura: cria a tabela e cadastra o cardápio.
-  static Future<void> _criar(Database db, int versao) async {
+  static Future<void> criarTabelas(Database db, int versao) async {
     await db.execute('''
       CREATE TABLE $tabelaProdutos (
         id           INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -44,19 +46,20 @@ abstract final class BancoDados {
   }
 
   /// Lista todos os produtos cadastrados, em ordem de cadastro.
-  static Future<List<Produto>> listarProdutos() async {
-    final db = await banco;
+  /// [db] é opcional: o app usa o banco real e os testes passam um em memória.
+  static Future<List<Produto>> listarProdutos([Database? db]) async {
+    db ??= await banco;
     final linhas = await db.query(tabelaProdutos, orderBy: 'id');
     return linhas.map(Produto.fromMap).toList();
   }
 
-  static Future<int> inserirProduto(Produto produto) async {
-    final db = await banco;
+  static Future<int> inserirProduto(Produto produto, [Database? db]) async {
+    db ??= await banco;
     return db.insert(tabelaProdutos, produto.toMap()..remove('id'));
   }
 
-  static Future<int> removerProduto(int id) async {
-    final db = await banco;
+  static Future<int> removerProduto(int id, [Database? db]) async {
+    db ??= await banco;
     return db.delete(tabelaProdutos, where: 'id = ?', whereArgs: [id]);
   }
 }

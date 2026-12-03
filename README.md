@@ -71,7 +71,8 @@ docs/prints/           # prints das telas usados neste README
 
 - Na primeira abertura o app cria o arquivo `fominha.db` com a tabela `produtos` e cadastra o cardápio inicial ([lib/data/banco_dados.dart](lib/data/banco_dados.dart)).
 - Os produtos mostrados no Início e na Busca são lidos do banco com `BancoDados.listarProdutos()`.
-- O sqflite funciona em Android/iOS: rode com `flutter run` num emulador ou celular.
+- Funciona no Android/iOS (`flutter run`) e no navegador (`flutter run -d chrome`). Na web o SQLite roda em WebAssembly com o `sqflite_common_ffi_web` (arquivos `web/sqlite3.wasm` e `web/sqflite_sw.js`, gerados por `dart run sqflite_common_ffi_web:setup`).
+- `test/banco_dados_test.dart` testa o banco de verdade, num SQLite em memória (`sqflite_common_ffi`).
 
 ## Tela Meus pedidos
 
