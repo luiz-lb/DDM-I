@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:fominha/data/mock_data.dart';
 import 'package:fominha/models/produto.dart';
 import 'package:fominha/theme/app_theme.dart';
 import 'package:fominha/widgets/campo_busca.dart';
@@ -9,7 +8,15 @@ import 'package:fominha/widgets/produto_card.dart';
 import 'package:fominha/widgets/secao_titulo.dart';
 
 class BuscaScreen extends StatefulWidget {
-  const BuscaScreen({super.key, required this.onAdicionar, this.focoBusca});
+  const BuscaScreen({
+    super.key,
+    required this.produtos,
+    required this.onAdicionar,
+    this.focoBusca,
+  });
+
+  /// Produtos lidos do banco local.
+  final List<Produto> produtos;
 
   final ValueChanged<Produto> onAdicionar;
 
@@ -33,7 +40,7 @@ class _BuscaScreenState extends State<BuscaScreen> {
   List<Produto> get _resultados {
     final termo = _semAcentos(_controller.text.trim());
 
-    final lista = produtos.where((p) {
+    final lista = widget.produtos.where((p) {
       final texto = _semAcentos('${p.nome} ${p.restaurante} ${p.categoria}');
       final passaNoFiltro = switch (_filtro) {
         FiltroBusca.proximos => p.distanciaKm <= 2,

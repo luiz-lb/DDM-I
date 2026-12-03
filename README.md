@@ -66,3 +66,13 @@ docs/prints/           # prints das telas usados neste README
 - Fonte: [Poppins](https://fonts.google.com/specimen/Poppins) (SIL Open Font
   License, ver `assets/fonts/OFL.txt`).
 - Ícones: Material Icons.
+
+## Entrega final: cardápio com banco de dados local (Sqflite)
+
+- Na primeira abertura o app cria o arquivo `fominha.db` com a tabela `produtos` e cadastra o cardápio inicial ([lib/data/banco_dados.dart](lib/data/banco_dados.dart)).
+- Os produtos mostrados no Início e na Busca são lidos do banco com `BancoDados.listarProdutos()`.
+- O sqflite funciona em Android/iOS: rode com `flutter run` num emulador ou celular.
+
+## Tela Meus pedidos
+
+Abas **Em andamento** e **Anteriores**, com pelo menos 3 pedidos em cada, status coloridos e a marca Fominha.

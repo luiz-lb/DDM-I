@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fominha/data/mock_data.dart';
 import 'package:fominha/main.dart';
 
 /// Abre o app numa tela alta, para os cards caberem sem rolar.
@@ -8,7 +9,11 @@ Future<void> abrirApp(WidgetTester tester) async {
   tester.view.physicalSize = const Size(800, 1600);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(const FominhaApp());
+  // Sem SQLite no ambiente de teste: usa a mesma lista que semeia o banco.
+  await tester.pumpWidget(
+    FominhaApp(carregarProdutos: () async => produtosIniciais),
+  );
+  await tester.pump();
 }
 
 Future<void> irParaBusca(WidgetTester tester) async {

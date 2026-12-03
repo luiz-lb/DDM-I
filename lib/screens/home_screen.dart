@@ -15,6 +15,7 @@ import 'package:fominha/widgets/secao_titulo.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
     super.key,
+    required this.produtos,
     required this.itensNoCarrinho,
     required this.onAdicionar,
     required this.onAbrirCarrinho,
@@ -22,6 +23,8 @@ class HomeScreen extends StatefulWidget {
     required this.onVerTodos,
   });
 
+  /// Produtos lidos do banco local.
+  final List<Produto> produtos;
   final int itensNoCarrinho;
   final ValueChanged<Produto> onAdicionar;
   final VoidCallback onAbrirCarrinho;
@@ -43,7 +46,7 @@ class _HomeScreenState extends State<HomeScreen> {
   // "Todos" mostra os mais bem avaliados; uma categoria mostra todos os itens dela.
   List<Produto> get _destaques {
     if (_categoriaSelecionada == 0) {
-      final ordenados = [...produtos]
+      final ordenados = [...widget.produtos]
         ..sort((a, b) {
           final porNota = b.avaliacao.compareTo(a.avaliacao);
           return porNota != 0 ? porNota : a.nome.compareTo(b.nome);
@@ -51,7 +54,7 @@ class _HomeScreenState extends State<HomeScreen> {
       return ordenados.take(6).toList();
     }
     final categoria = categorias[_categoriaSelecionada].nome;
-    return produtos.where((p) => p.categoria == categoria).toList();
+    return widget.produtos.where((p) => p.categoria == categoria).toList();
   }
 
   Future<void> _escolherEndereco() async {

@@ -59,7 +59,8 @@ const promocoes = [
   ),
 ];
 
-const produtos = [
+// Cardápio inicial: gravado no SQLite na primeira vez que o app abre.
+const produtosIniciais = [
   Produto(
     nome: 'X-Burguer Artesanal',
     restaurante: 'Brasa Burger',
