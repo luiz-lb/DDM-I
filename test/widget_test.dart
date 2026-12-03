@@ -128,4 +128,30 @@ void main() {
       expect(find.text('Nenhum resultado'), findsOneWidget);
     });
   });
+
+  group('Pedidos', () {
+    testWidgets('abas com pelo menos 3 pedidos cada', (tester) async {
+      await abrirApp(tester);
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text('Pedidos'),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Meus pedidos'), findsOneWidget);
+      expect(
+        find.text('Acompanhar pedido', skipOffstage: false),
+        findsNWidgets(3),
+      );
+
+      await tester.tap(find.text('Anteriores'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Pedir novamente', skipOffstage: false),
+        findsAtLeastNWidgets(3),
+      );
+    });
+  });
 }

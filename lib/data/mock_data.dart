@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'package:fominha/models/categoria.dart';
 import 'package:fominha/models/endereco.dart';
+import 'package:fominha/models/pedido.dart';
 import 'package:fominha/models/produto.dart';
 import 'package:fominha/models/promocao.dart';
 import 'package:fominha/theme/app_theme.dart';
@@ -190,5 +191,83 @@ const produtos = [
     tempoMax: 30,
     distanciaKm: 1.6,
     imagem: 'assets/images/petit_gateau.jpg',
+  ),
+];
+
+const pedidos = [
+  Pedido(
+    numero: 1042,
+    restaurante: 'Brasa Burger',
+    imagem: 'assets/images/x_burguer.jpg',
+    itens: [
+      ItemPedido(2, 'X-Burguer Artesanal'),
+      ItemPedido(1, 'Smash Duplo Bacon'),
+    ],
+    total: 104.70,
+    status: StatusPedido.aCaminho,
+    horario: 'Previsão: 19:40',
+  ),
+  Pedido(
+    numero: 1041,
+    restaurante: 'Forno da Nonna',
+    imagem: 'assets/images/pizza_pepperoni.jpg',
+    itens: [
+      ItemPedido(1, 'Pizza Pepperoni'),
+      ItemPedido(1, 'Pizza Margherita'),
+    ],
+    total: 114.80,
+    status: StatusPedido.emPreparo,
+    horario: 'Previsão: 20:05',
+  ),
+  Pedido(
+    numero: 1040,
+    restaurante: 'Doce Encanto',
+    imagem: 'assets/images/copo_felicidade.jpg',
+    itens: [
+      ItemPedido(2, 'Copo da Felicidade'),
+      ItemPedido(1, 'Brownie Recheado'),
+    ],
+    total: 62.70,
+    status: StatusPedido.confirmado,
+    horario: 'Previsão: 20:20',
+  ),
+  Pedido(
+    numero: 1035,
+    restaurante: 'Sakura Sushi',
+    imagem: 'assets/images/uramaki.jpg',
+    itens: [
+      ItemPedido(1, 'Uramaki 16 peças'),
+      ItemPedido(1, 'Combinado Nigiri'),
+    ],
+    total: 94.80,
+    status: StatusPedido.entregue,
+    horario: '28/11 às 20:14',
+  ),
+  Pedido(
+    numero: 1029,
+    restaurante: 'Verde Vida',
+    imagem: 'assets/images/poke.jpg',
+    itens: [ItemPedido(1, 'Poke de Salmão'), ItemPedido(1, 'Buddha Bowl')],
+    total: 77.80,
+    status: StatusPedido.entregue,
+    horario: '24/11 às 12:31',
+  ),
+  Pedido(
+    numero: 1021,
+    restaurante: 'Lanchonete do Bairro',
+    imagem: 'assets/images/x_salada.jpg',
+    itens: [ItemPedido(2, 'X-Salada Clássico')],
+    total: 49.80,
+    status: StatusPedido.cancelado,
+    horario: '19/11 às 21:02',
+  ),
+  Pedido(
+    numero: 1017,
+    restaurante: 'Doce Encanto',
+    imagem: 'assets/images/petit_gateau.jpg',
+    itens: [ItemPedido(1, 'Petit Gâteau')],
+    total: 26.90,
+    status: StatusPedido.entregue,
+    horario: '15/11 às 22:10',
   ),
 ];

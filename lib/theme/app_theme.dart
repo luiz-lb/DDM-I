@@ -11,6 +11,13 @@ abstract final class AppColors {
   static const cinzaCampo = Color(0xFFF5F5F5);
   static const borda = Color(0xFFE8E8E8);
   static const estrela = Color(0xFFFFB400);
+  static const verde = Color(0xFF2E9E4F);
+  static const azul = Color(0xFF2F6FDB);
+  static const azulClaro = Color(0xFFE8F0FD);
+  static const roxo = Color(0xFF7B4FD6);
+  static const roxoClaro = Color(0xFFF1ECFC);
+  static const vermelho = Color(0xFFD64545);
+  static const vermelhoClaro = Color(0xFFFCECEC);
 }
 
 /// Estilos de texto reaproveitados nas telas.

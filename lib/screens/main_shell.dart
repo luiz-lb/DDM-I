@@ -5,6 +5,7 @@ import 'package:fominha/models/produto.dart';
 import 'package:fominha/screens/busca_screen.dart';
 import 'package:fominha/screens/em_breve_screen.dart';
 import 'package:fominha/screens/home_screen.dart';
+import 'package:fominha/screens/pedidos_screen.dart';
 import 'package:fominha/theme/app_theme.dart';
 import 'package:fominha/widgets/carrinho_sheet.dart';
 
@@ -93,10 +94,7 @@ class _MainShellState extends State<MainShell> {
                 onAdicionar: _adicionarAoCarrinho,
                 focoBusca: _focoBusca,
               ),
-              const EmBreveScreen(
-                titulo: 'Pedidos',
-                icone: Icons.receipt_long_outlined,
-              ),
+              const PedidosScreen(),
               const EmBreveScreen(
                 titulo: 'Perfil',
                 icone: Icons.person_outline,
